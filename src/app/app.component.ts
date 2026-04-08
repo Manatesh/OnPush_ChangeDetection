@@ -1,13 +1,17 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'NgRx_StateManagement';
+  title = 'My Store';
+
+  product = { id: 1, name: 'Laptop', price: 1200 };
+
+  // Immutable update to trigger OnPush in ProductComponent
+  increasePrice() {
+    this.product = { ...this.product, price: this.product.price + 100 };
+  }
 }
